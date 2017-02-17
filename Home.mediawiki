@@ -2,10 +2,80 @@
 (一)解决RecyclerView刷新数据的时候，焦点错乱问题
 （1） 允许adapter设置item id;
      setHasStableIds(true)
-（2）adapter中复写getItemId方法
+（2）adapter中复写getItemId方法；
       @Override
     public long getItemId(int position) {
         return position;
     }
-（3）RecyclerView不允许item使用动画
+（3）RecyclerView不允许item使用动画；
    setItemAnimator(null);
+
+（二）解决长按遥控器，让RecyclerView快速滑动，焦点错乱问题
+   （1）重写RecyclerView的dispatchKeyEvent方法，屏蔽RecyclerView的onKeyUp事件；
+   （2）通过FocusFind类找到view，并让view请求焦点；
+   （3）focusFind焦点失败之后，如果是让其滑动item的宽度（左后滑动）或者高度（上下滑动），然后return true；
+ @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (mInterceptLister != null && mInterceptLister.onIntercept(event)) {
+            return true;
+        }
+
+        boolean result = super.dispatchKeyEvent(event);
+        View focusView = this.getFocusedChild();
+
+        if (focusView == null) {
+            return result;
+        } else {
+
+            if (event.getAction() == KeyEvent.ACTION_UP) {
+                return true;
+            } else {
+                switch (event.getKeyCode()) {
+                    case KeyEvent.KEYCODE_DPAD_RIGHT:
+                        View rightView = FocusFinder.getInstance().findNextFocus(this, focusView, View.FOCUS_RIGHT);
+                        mLogger.i("rightView is null:" + (rightView == null));
+                        if (rightView != null) {
+                            rightView.requestFocus();
+                            return true;
+                        } else {
+                            return true;
+                        }
+                    case KeyEvent.KEYCODE_DPAD_LEFT:
+                        View leftView = FocusFinder.getInstance().findNextFocus(this, focusView, View.FOCUS_LEFT);
+                        mLogger.i("leftView is null:" + (leftView == null));
+                        if (leftView != null) {
+                            leftView.requestFocus();
+                            return true;
+                        } else {
+                            return true;
+                        }
+                    case KeyEvent.KEYCODE_DPAD_DOWN:
+                        View downView = FocusFinder.getInstance().findNextFocus(this, focusView, View.FOCUS_DOWN);
+                        mLogger.i(" downView is null:" + (downView == null));
+                        if (downView != null) {
+                            downView.requestFocus();
+                            return true;
+                        } else {
+                            return true;
+                        }
+                    case KeyEvent.KEYCODE_DPAD_UP:
+                        View upView = FocusFinder.getInstance().findNextFocus(this, focusView, View.FOCUS_UP);
+                        mLogger.i("upView is null:" + (upView == null));
+                        if (event.getAction() == KeyEvent.ACTION_UP) {
+                            return true;
+                        } else {
+                            if (upView != null) {
+                                upView.requestFocus();
+                                return true;
+                            } else {
+                                return true;
+                            }
+
+                        }
+                }
+
+            }
+
+        }
+        return result;
+    }
