@@ -1,3 +1,4 @@
+在TV端使用使用RecyclerView时踩过的坑，总结如下：
 
 (一)解决RecyclerView刷新数据的时候，焦点错乱问题
 
