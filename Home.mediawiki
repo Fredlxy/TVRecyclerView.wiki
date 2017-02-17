@@ -1,4 +1,6 @@
-在TV端使用使用RecyclerView时踩过的坑，总结如下：
+这是一个在TV端使用RecyclerView的一个Demo，焦点效果是通过设置背景的方式实现的，非常简单，体验也非常好。
+
+下面总结下在TV端使用使用RecyclerView时踩过的坑：
 
 (一)解决RecyclerView刷新数据的时候，焦点错乱问题
 
