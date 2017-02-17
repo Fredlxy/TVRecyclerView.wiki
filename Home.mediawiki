@@ -1,5 +1,6 @@
 
 (一)解决RecyclerView刷新数据的时候，焦点错乱问题
+
 （1） 允许adapter设置item id;
      setHasStableIds(true)
 （2）adapter中复写getItemId方法；
@@ -81,6 +82,7 @@
     }
 （三）解决RecyclerView 定位到某个item不获取焦点问题
      RecyclerView定位到特定的child后，让其该view请求焦点
+
 public class TvGridLayoutManager extends GridLayoutManager {
 
 
